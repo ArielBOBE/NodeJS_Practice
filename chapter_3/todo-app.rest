@@ -1,0 +1,47 @@
+### GET / 
+GET http://localhost:5000/
+
+### Register a user POST /AUTH/REGISTER
+POST http://localhost:5000/auth/register
+Content-Type: application/json
+
+{
+    "username": "test@gmail.com",
+    "password": "password1"
+}
+
+### Login a user POST /AUTH/LOGIN
+POST http://localhost:5000/auth/login
+Content-Type: application/json
+
+{
+    "username": "test@gmail.com",
+    "password": "password1"
+}
+
+### Get all todos from a user GET /TODOS
+GET http://localhost:5000/todos
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzY5NDQ0MjA0LCJleHAiOjE3Njk1MzA2MDR9.sFmztCGfC__C2cFecTObI9DV-d332a3VJA9my1-16xA
+
+### Create new todo POST/TODOS (protectd)
+POST http://localhost:5000/todos
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzY5NDQ0MjA0LCJleHAiOjE3Njk1MzA2MDR9.sFmztCGfC__C2cFecTObI9DV-d332a3VJA9my1-16xA
+Content-Type: application/json
+
+{
+    "task": "Task number 2, done for good!"
+}
+
+### Update a todo PUT/TODOS
+PUT http://localhost:5000/todos/2?page=4
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzY5NDQ0MjA0LCJleHAiOjE3Njk1MzA2MDR9.sFmztCGfC__C2cFecTObI9DV-d332a3VJA9my1-16xA
+Content-Type: application/json
+
+{
+    "completed": 1
+}
+
+### Delete a todo 
+DELETE http://localhost:5000/todos/2
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzY5NDQ0MjA0LCJleHAiOjE3Njk1MzA2MDR9.sFmztCGfC__C2cFecTObI9DV-d332a3VJA9my1-16xA
+Content-Type: application/json
